@@ -1,7 +1,4 @@
 {
-    "files.exclude": {
-        "**/.git": false
-    },
     "files.readonlyInclude": {
         "**": true
     },
@@ -9,13 +6,5 @@
         "__MCT_STUDENT__": true,
         "__MCT_STUDENT__/**": true,
         ".git/config": true
-    },
-    "editor.formatOnSave": true,
-    "files.autoSave": "onFocusChange",
-    "git.openRepositoryInParentFolders": "always",
-    "git.showActionButton": {
-        "commit": true,
-        "publish": false,
-        "sync": false
     }
 }

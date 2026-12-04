@@ -76,7 +76,8 @@ mkdir -p .vscode
 cp _config/launch.json .vscode/launch.json
 
 if [[ "$student" == "donner" ]]; then
-    cp _config/settings.teacher.json .vscode/settings.json
+    # setup.sh owns the generated workspace settings file.
+    rm -f .vscode/settings.json
 else
     mkdir -p "$student"
     sed "s/__MCT_STUDENT__/$student/g" _config/settings.student.json.in > .vscode/settings.json
@@ -86,9 +87,11 @@ cat <<EOF2
 @REPO_NAME@ configured:
   mct.student : $student
   hooks       : _config/hooks
-  VS Code     : .vscode/settings.json
 EOF2
 
 if [[ "$student" != "donner" ]]; then
+    echo "  VS Code      : .vscode/settings.json"
     echo "  writable     : $student/** and .git/config (VS Code protection)"
+else
+    echo "  VS Code      : user settings only"
 fi

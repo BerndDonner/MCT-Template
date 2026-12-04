@@ -198,7 +198,6 @@ MCT-Template/
     │   ├── gitconfig
     │   ├── launch.json
     │   ├── settings.student.json.in
-    │   ├── settings.teacher.json
     │   └── setup.sh
     ├── donner/
     ├── .gitignore
@@ -208,5 +207,9 @@ MCT-Template/
 ```
 
 `template/_config/setup.sh` installs the repository-local Git configuration,
-hooks and VS Code protection. Continue configuration is not part of the course
-template and is managed during golden-image finalization in NixOS-Bunny.
+hooks and student-specific VS Code protection. Teachers have no generated
+workspace settings. Shared VS Code user settings and Continue configuration
+are maintained in [golden-files-to-copy](https://github.com/BerndDonner/golden-files-to-copy)
+and copied into the student home during Golden Image preparation in NixOS-Bunny.
+On other machines, use the same user settings as the source for your local
+VS Code configuration; the course setup does not modify user settings.

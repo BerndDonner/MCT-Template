@@ -50,11 +50,15 @@ The setup script:
 
 1. adds `_config/gitconfig` to the repository-local Git configuration,
 2. activates `_config/hooks/pre-commit`,
-3. creates the local `.vscode/` configuration,
+3. generates the student-specific VS Code settings (or removes the generated
+   settings for the teacher), and
 4. creates the student's local (initially untracked) work folder.
 
-`setup.sh` deliberately does not touch `~/.continue`; Continue configuration is
-managed during golden-image finalization in NixOS-Bunny, not by a course repository.
+`setup.sh` deliberately does not modify VS Code user settings or `~/.continue`.
+Both are maintained in [golden-files-to-copy](https://github.com/BerndDonner/golden-files-to-copy)
+and copied into the home directory during Golden Image preparation in NixOS-Bunny.
+Teachers and students on other machines can use the same VS Code user settings
+as their source for local configuration.
 
 `.vscode/` is intentionally ignored because the writable path is different for
 each student.
@@ -69,14 +73,15 @@ For students, VS Code marks the complete repository read-only except:
 .git/config
 ```
 
-`.git/` remains visible in the Explorer on purpose.
+The teacher has no generated workspace settings or course-specific VS Code
+write restrictions.
 
 This is an ergonomics/safety layer against accidental edits, not a security
 boundary. Git itself can still update `donner/`, root files and configuration
 files during `git upmaster`.
 
-The prominent VS Code Sync/Publish action buttons are disabled. Commit remains
-available. A normal Push can still be run from the Git UI after committing.
+Common VS Code UI behavior is configured in the user settings from
+`golden-files-to-copy`, not in this course repository.
 
 ## Pre-commit protection
 
@@ -182,7 +187,6 @@ student's remote branch.
 │   ├── gitconfig
 │   ├── setup.sh
 │   ├── settings.student.json.in
-│   ├── settings.teacher.json
 │   ├── launch.json
 ├── donner/
 │   └── .gitkeep
