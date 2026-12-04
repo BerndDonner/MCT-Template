@@ -187,7 +187,6 @@ student's remote branch.
 │   ├── gitconfig
 │   ├── setup.sh
 │   ├── settings.student.json.in
-│   ├── launch.json
 ├── donner/
 │   └── .gitkeep
 ├── .gitignore

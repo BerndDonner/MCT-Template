@@ -196,7 +196,6 @@ MCT-Template/
     │   ├── bin/
     │   ├── hooks/
     │   ├── gitconfig
-    │   ├── launch.json
     │   ├── settings.student.json.in
     │   └── setup.sh
     ├── donner/

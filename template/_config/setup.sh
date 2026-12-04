@@ -73,7 +73,6 @@ fi
 git config --local core.hooksPath _config/hooks
 
 mkdir -p .vscode
-cp _config/launch.json .vscode/launch.json
 
 if [[ "$student" == "donner" ]]; then
     # setup.sh owns the generated workspace settings file.
