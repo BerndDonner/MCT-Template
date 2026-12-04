@@ -17,8 +17,5 @@
         "commit": true,
         "publish": false,
         "sync": false
-    },
-    "git.confirmSync": true,
-    "git.allowNoVerifyCommit": false,
-    "git.postCommitCommand": "none"
+    }
 }
