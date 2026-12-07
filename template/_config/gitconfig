@@ -1,6 +1,6 @@
 # @REPO_NAME@ project-specific Git configuration.
 # Installed once per clone by:
-#   bash _config/setup.sh
+#   bash _config/setup.sh --student <forgejo-login>
 #
 # Generic recovery aliases live in NixOS-Bunny. This file contains only
 # course-specific policy and aliases.

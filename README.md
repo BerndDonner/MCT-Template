@@ -153,28 +153,26 @@ There is deliberately no global `I3A <-> E3A` text replacement. Any unresolved
 
 ## Student VM bootstrap
 
-GitHub is only the public source for initial VM provisioning. A student VM can
-clone without credentials using the GitHub HTTPS URL, while naming that remote
-`github`, then add Forgejo as `origin`:
+NixOS-Bunny provisions a Git bundle from the teacher's local course repository
+and sets Forgejo as the only remote (`origin`). Existing student branches are
+preserved; missing student branches are created from `master`. Provisioning
+sets the repository-local identity by running `_config/setup.sh --student`
+with the assigned Forgejo login.
+
+For a manually cloned course repository and a new student branch (example):
 
 ```bash
-git clone -o github https://github.com/BerndDonner/MCT_I3A.git MCT_I3A
-cd MCT_I3A
-git remote add origin https://forgejo.meisterk.de/Microcontrollertechnik/MCT_I3A.git
-git switch -c <forgejo-login> master
-bash _config/setup.sh
+git switch -c huber master
+bash _config/setup.sh --student huber
 ```
 
-For E3A use `MCT_E3A` analogously.
+For a new student, the remote branch does not need to exist yet. On first use,
+the student publishes it under their own Forgejo identity with `git pub`; that
+first publish also sets `origin/huber` as the upstream. Only after that does
+`git upmaster` have the remote student branch it intentionally requires.
 
-No Forgejo credentials are required while the VM image is built. The student's
-remote branch does not need to exist yet. On first use, the student publishes
-it under their own Forgejo identity with `git pub`; that first publish also sets
-`origin/<forgejo-login>` as the upstream. Only after that does `git upmaster`
-have the remote student branch it intentionally requires.
-
-For the teacher VM (`mct.student=donner`), provisioning keeps `master` checked
-out and configures its upstream metadata for Forgejo rather than GitHub:
+For the teacher VM, provisioning uses `--student donner`, keeps `master`
+checked out and configures its upstream metadata for Forgejo:
 
 ```bash
 git config branch.master.remote origin

@@ -8,9 +8,9 @@ Usage:
   ./_config/setup.sh --refresh
   ./_config/setup.sh --student <forgejo-login>
 
-Without --student, mct.student is read from Git configuration (on Bunny this
-is generated from rollout.csv). --student writes a repo-local override and is
-mainly intended for Windows/non-Bunny machines.
+Use --student for a new clone to set its repository-local mct.student.
+Bunny provisioning supplies this option automatically. Without --student,
+the existing Git configuration is used.
 USAGE
 }
 
@@ -54,8 +54,7 @@ fi
 student=$(git config --get mct.student 2>/dev/null || true)
 if [[ -z "$student" || "$student" == "UNCONFIGURED" ]]; then
     echo "ERROR: mct.student is not configured." >&2
-    echo "       Bunny: regenerate the host config from rollout.csv." >&2
-    echo "       Other systems: ./_config/setup.sh --student <forgejo-login>" >&2
+    echo "       Run ./_config/setup.sh --student <forgejo-login>" >&2
     exit 1
 fi
 if [[ ! "$student" =~ ^[A-Za-z0-9._-]+$ ]]; then

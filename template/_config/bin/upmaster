@@ -10,7 +10,7 @@ cd "$root"
 student=$(git config --get mct.student 2>/dev/null || true)
 if [[ -z "$student" || "$student" == "UNCONFIGURED" ]]; then
     echo "ERROR: mct.student is not configured." >&2
-    echo "       Run ./_config/setup.sh --student <forgejo-login> on non-Bunny machines." >&2
+    echo "       Run ./_config/setup.sh --student <forgejo-login>." >&2
     exit 1
 fi
 

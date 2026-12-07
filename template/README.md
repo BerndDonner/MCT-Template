@@ -33,18 +33,17 @@ For the teacher:
 
 ## One-time setup per clone
 
-On Bunny, `mct.student` is generated from the `forgejo` column in the Bunny
-rollout configuration. Run:
-
-```bash
-bash _config/setup.sh
-```
-
-On Windows or another machine without that Nix configuration:
+Bunny provisioning sets `mct.student` in the repository-local Git configuration
+using the `forgejo` column of the assignment list. For a manually created clone
+on any system, run:
 
 ```bash
 bash _config/setup.sh --student huber
 ```
+
+For a teacher clone use `--student donner`. To refresh an already configured
+clone, run `bash _config/setup.sh --refresh`. Existing clones with a global
+`mct.student` continue to work.
 
 The setup script:
 
@@ -146,24 +145,25 @@ The VS Code Stage/Commit/Push UI can be used instead.
 
 ## Student branch bootstrap
 
-The VM image is provisioned from the public GitHub mirror. The clone names that
-remote `github`; Forgejo is then added as `origin`. No Forgejo credentials are
-needed while the image is built.
+Bunny provisioning imports a Git bundle of the teacher's local course repository
+and configures Forgejo as `origin`. No Forgejo credentials are needed while the
+image is built. Existing student branches are preserved; if a student branch
+does not yet exist, it starts from the common `master`.
 
-The student's local branch is created directly from the common `master`
-starting point:
+For a new student branch in a manual clone:
 
 ```bash
 git switch -c huber master
 ```
 
-`bash _config/setup.sh` then creates the local empty `huber/` directory. Git
+`bash _config/setup.sh --student huber` then sets the local identity and creates
+the empty `huber/` directory. Git
 does not track empty directories, so there is no special "first student
 commit". The first real file under `huber/` is checked by exactly the same
 pre-commit rule as every later commit.
 
-The remote branch `origin/huber` deliberately does **not** exist yet. The
-student publishes it under their own Forgejo identity on first use with:
+For a new student whose remote branch `origin/huber` does not yet exist, the
+student publishes it under their own Forgejo identity with:
 
 ```bash
 git pub
