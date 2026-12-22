@@ -16,6 +16,11 @@
       pythonDev = nixos-config.lib.mkPythonDevShell;
     in
     {
+      apps.${system}.smoke-test = nixos-config.lib.mkSmokeTest {
+        inherit pkgs;
+        command = [ "python3" "scripts/course.py" "status" "all" ];
+      };
+
       devShells.${system}.default = pythonDev {
         inherit pkgs;
         inputs = { inherit nixos-config nixpkgs; };
